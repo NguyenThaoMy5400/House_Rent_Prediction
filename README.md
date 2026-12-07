@@ -242,8 +242,3 @@ pip install pandas numpy matplotlib seaborn scikit-learn ydata-profiling jupyter
 - Add model interpretation tools such as SHAP or permutation importance.
 - Improve outlier handling with robust scaling, winsorization, or segment-specific models.
 
-## Author
-
-```text
-Nguyen Thi Thao My
-```
