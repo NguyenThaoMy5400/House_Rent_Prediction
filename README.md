@@ -1,6 +1,10 @@
 # House Rent Prediction
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://houserentpredictionweb.streamlit.app/)
+
 A Machine Learning project for predicting house and apartment rental prices (`Rent`) with regression models built in `scikit-learn`.
+
+- **Live Web App (Streamlit):** <https://houserentpredictionweb.streamlit.app/> (implemented in [streamlit_app.py](./streamlit_app.py))
 
 The main workflow is implemented in [House_Rent_Prediction_ML.ipynb](./House_Rent_Prediction_ML.ipynb), including:
 
