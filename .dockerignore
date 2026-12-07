@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+.env
+.venv/
+env/
+venv/
+*.ipynb
+.ipynb_checkpoints/
+House_Rent_Dataset.csv
+Regression.txt
+

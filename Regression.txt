@@ -1,0 +1,232 @@
+Bạn là giảng viên môn Machine Learning và là mentor hướng dẫn sinh viên làm bài tập lớn cá nhân.
+
+Tôi cần xây dựng một bài báo cáo duy nhất bằng Google Colab cho bài toán hồi quy sử dụng dataset sau:
+
+Dataset: Student Scores
+Link Kaggle: https://www.kaggle.com/datasets/mexwell/student-scores
+
+Bối cảnh bài toán:
+Dataset chứa thông tin về học sinh/sinh viên và điểm số. Hãy xây dựng bài toán hồi quy để dự đoán điểm số của học sinh/sinh viên dựa trên các đặc trưng có trong dữ liệu.
+
+Yêu cầu bài tập lớn:
+1. Sử dụng 1 bộ dữ liệu riêng.
+2. Tiến hành đầy đủ các bước trong pipeline Machine Learning:
+   - Thu thập và mô tả dữ liệu
+   - Phân tích dữ liệu khám phá EDA
+   - Tiền xử lý dữ liệu
+   - Chia dữ liệu train/validation/test hoặc train/test kết hợp cross-validation
+   - Xây dựng mô hình hồi quy
+   - Lựa chọn siêu tham số cho thuật toán
+   - Đánh giá kết quả bằng các công cụ/metric phù hợp
+   - So sánh nhiều mô hình
+   - Kết luận mô hình tốt nhất
+3. Code phải có thể đẩy lên GitHub.
+4. Báo cáo chỉ cần 1 file Google Colab, nhưng phải có giải thích các bước thực hiện bằng Markdown rõ ràng.
+
+Hãy tạo cho tôi một notebook Colab hoàn chỉnh theo cấu trúc sau:
+
+PHẦN 1. Giới thiệu bài toán
+- Giải thích đây là bài toán hồi quy vì biến mục tiêu là điểm số dạng số liên tục.
+- Nêu mục tiêu: dự đoán điểm số của học sinh/sinh viên.
+- Nêu ý nghĩa thực tế: hỗ trợ phân tích yếu tố ảnh hưởng đến kết quả học tập.
+
+PHẦN 2. Chuẩn bị môi trường
+- Import các thư viện cần thiết:
+  pandas, numpy, matplotlib, seaborn
+  scikit-learn
+  train_test_split
+  GridSearchCV hoặc RandomizedSearchCV
+  Pipeline, ColumnTransformer
+  StandardScaler, OneHotEncoder
+  SimpleImputer
+  LinearRegression, Ridge, Lasso, DecisionTreeRegressor, RandomForestRegressor, KNeighborsRegressor
+  mean_absolute_error, mean_squared_error, r2_score
+- Viết code tải dữ liệu từ Kaggle.
+- Nếu dùng Colab, hướng dẫn cách upload kaggle.json hoặc tải dataset thủ công rồi đọc file CSV.
+
+PHẦN 3. Đọc dữ liệu và hiểu dữ liệu
+- Đọc file CSV bằng pandas.
+- Hiển thị 5 dòng đầu.
+- Kiểm tra kích thước dữ liệu.
+- Kiểm tra tên cột, kiểu dữ liệu.
+- Xác định cột target phù hợp, ví dụ: score, final_score, total_score hoặc cột điểm số tương ứng trong dataset.
+- Nếu tên cột khác, hãy viết code tự động in ra danh sách cột để người học chọn target.
+- Phân biệt:
+  + Features: các biến đầu vào
+  + Target/Label: điểm số cần dự đoán
+
+PHẦN 4. EDA - Phân tích dữ liệu khám phá
+Thực hiện và giải thích:
+- Thống kê mô tả với describe()
+- Kiểm tra missing values
+- Kiểm tra duplicate rows
+- Phân tích phân phối biến target bằng histogram và boxplot
+- Phân tích các biến số bằng histogram
+- Phân tích biến phân loại bằng countplot
+- Vẽ correlation heatmap cho các biến số
+- Vẽ scatter plot giữa một số feature quan trọng và target
+- Nhận xét bằng Markdown sau mỗi nhóm biểu đồ:
+  + Dữ liệu có thiếu không?
+  + Target phân phối như thế nào?
+  + Có outlier không?
+  + Feature nào có vẻ liên quan đến điểm số?
+
+PHẦN 5. Tiền xử lý dữ liệu
+- Tách X và y.
+- Loại bỏ các cột không phù hợp nếu có, ví dụ ID, tên học sinh hoặc các cột định danh không có ý nghĩa dự đoán.
+- Tự động xác định:
+  + numeric_features
+  + categorical_features
+- Với numeric_features:
+  + Điền missing value bằng median
+  + Chuẩn hóa bằng StandardScaler
+- Với categorical_features:
+  + Điền missing value bằng most_frequent
+  + Mã hóa bằng OneHotEncoder(handle_unknown='ignore')
+- Dùng ColumnTransformer để gom toàn bộ tiền xử lý.
+- Giải thích vì sao cần chuẩn hóa dữ liệu, đặc biệt với Linear Regression, Ridge, Lasso và KNN.
+
+PHẦN 6. Chia dữ liệu
+- Chia dữ liệu thành train/validation/test theo tỷ lệ 60/20/20.
+- Sử dụng train_test_split hai lần:
+  + Lần 1: tách train 60%, temp 40%
+  + Lần 2: tách temp thành validation 20%, test 20%
+- Dùng random_state=42 để kết quả có thể tái lập.
+- Giải thích:
+  + Train set dùng để huấn luyện
+  + Validation set dùng để lựa chọn mô hình và siêu tham số
+  + Test set chỉ dùng đánh giá cuối cùng
+- Nếu dataset nhỏ, hãy bổ sung thêm 5-fold cross-validation trong GridSearchCV để đánh giá ổn định hơn.
+
+PHẦN 7. Xây dựng baseline model
+- Tạo baseline đơn giản:
+  + Dự đoán bằng giá trị trung bình của y_train
+  + Tính MAE, RMSE, R2 trên validation set
+- Giải thích baseline dùng để làm mốc so sánh. Mô hình Machine Learning phải tốt hơn baseline thì mới có ý nghĩa.
+
+PHẦN 8. Huấn luyện nhiều mô hình hồi quy
+Huấn luyện và so sánh các mô hình sau bằng Pipeline:
+1. Linear Regression
+2. Ridge Regression
+3. Lasso Regression
+4. KNN Regressor
+5. Decision Tree Regressor
+6. Random Forest Regressor
+
+Với mỗi mô hình:
+- Tạo Pipeline gồm preprocessing + model
+- Fit trên training set
+- Dự đoán trên validation set
+- Tính các metric:
+  + MAE
+  + MSE
+  + RMSE
+  + R2 Score
+- Lưu kết quả vào một DataFrame để so sánh.
+
+PHẦN 9. Lựa chọn siêu tham số
+Sử dụng GridSearchCV cho ít nhất 3 mô hình:
+
+1. Ridge Regression:
+   - alpha: [0.01, 0.1, 1, 10, 100]
+
+2. Lasso Regression:
+   - alpha: [0.001, 0.01, 0.1, 1, 10]
+
+3. KNN Regressor:
+   - n_neighbors: [3, 5, 7, 9, 11, 15]
+   - weights: ['uniform', 'distance']
+   - metric: ['euclidean', 'manhattan']
+
+4. Random Forest Regressor:
+   - n_estimators: [100, 200]
+   - max_depth: [None, 5, 10, 20]
+   - min_samples_split: [2, 5, 10]
+
+Yêu cầu:
+- Dùng Pipeline để tránh data leakage.
+- Dùng scoring='neg_root_mean_squared_error' hoặc scoring='r2'.
+- Dùng cv=5.
+- In ra best_params_ và best_score_.
+- Giải thích GridSearchCV là công cụ thử nhiều tổ hợp siêu tham số và chọn tổ hợp tốt nhất dựa trên cross-validation.
+
+PHẦN 10. Đánh giá mô hình tốt nhất trên test set
+- Chọn mô hình tốt nhất dựa trên validation/cross-validation.
+- Đánh giá duy nhất một lần trên test set.
+- Tính:
+  + MAE
+  + MSE
+  + RMSE
+  + R2 Score
+- Giải thích ý nghĩa từng metric:
+  + MAE: trung bình dự đoán lệch bao nhiêu điểm
+  + MSE: lỗi bình phương trung bình, phạt lỗi lớn mạnh hơn
+  + RMSE: căn bậc hai của MSE, cùng đơn vị với target
+  + R2: mô hình giải thích được bao nhiêu phần biến thiên của điểm số
+
+PHẦN 11. Trực quan hóa kết quả
+Vẽ các biểu đồ:
+- Actual vs Predicted scatter plot
+- Residual plot
+- Histogram của residuals
+- Nếu mô hình tốt nhất là Random Forest, vẽ feature importance
+- Nếu mô hình tuyến tính, hiển thị hệ số feature quan trọng nhất nếu có thể.
+
+Giải thích:
+- Điểm dự đoán càng gần đường y=x thì mô hình càng tốt.
+- Residual phân bố quanh 0 là dấu hiệu tốt.
+- Feature importance giúp hiểu yếu tố nào ảnh hưởng nhiều đến điểm số.
+
+PHẦN 12. Nhận xét overfitting/underfitting
+- So sánh hiệu suất trên train, validation và test.
+- Nếu train tốt nhưng validation/test kém: có thể overfitting.
+- Nếu cả train và validation đều kém: có thể underfitting.
+- Đề xuất cách cải thiện:
+  + Thu thập thêm dữ liệu
+  + Xử lý outlier
+  + Thử thêm feature engineering
+  + Dùng regularization Ridge/Lasso
+  + Tối ưu hyperparameter
+  + Dùng cross-validation
+
+PHẦN 13. Kết luận
+Viết phần kết luận bằng Markdown:
+- Dataset đã dùng là gì.
+- Bài toán là hồi quy vì target là điểm số dạng số.
+- Các bước pipeline đã thực hiện.
+- Mô hình nào tốt nhất.
+- Metric cuối cùng trên test set.
+- Ý nghĩa thực tế của mô hình.
+- Hạn chế của bài làm.
+- Hướng phát triển tiếp theo.
+
+PHẦN 14. Hướng dẫn đẩy code lên GitHub
+Viết hướng dẫn bằng Markdown:
+- Tạo repository mới trên GitHub.
+- Upload file .ipynb.
+- Thêm README.md gồm:
+  + Tên bài toán
+  + Dataset
+  + Mục tiêu
+  + Pipeline
+  + Mô hình sử dụng
+  + Kết quả tốt nhất
+  + Cách chạy notebook
+- Gợi ý cấu trúc repo:
+  student-scores-regression/
+  ├── Student_Scores_Regression.ipynb
+  ├── README.md
+  └── requirements.txt
+
+PHẦN 15. Yêu cầu về chất lượng notebook
+- Code phải chạy được từ đầu đến cuối.
+- Mỗi bước code phải có Markdown giải thích trước hoặc sau.
+- Không chỉ đưa code, phải giải thích vì sao làm bước đó.
+- Không dùng test set để chọn mô hình.
+- Không để data leakage.
+- Kết quả bảng và biểu đồ phải rõ ràng.
+- Tất cả random_state đặt là 42.
+- Nếu có lỗi do tên cột target khác với dự kiến, hãy viết code kiểm tra và hướng dẫn người dùng chọn lại target.
+
+Hãy trả lời bằng tiếng Việt, trình bày như một notebook Colab hoàn chỉnh gồm các cell Markdown và code Python. 
+Code phải chi tiết, có comment, phù hợp cho sinh viên Machine Learning nộp bài tập lớn cá nhân.
