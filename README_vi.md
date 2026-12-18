@@ -4,7 +4,7 @@
 
 Dự án Machine Learning dự đoán giá thuê nhà và căn hộ (`Rent`) bằng các mô hình hồi quy trong `scikit-learn`.
 
-- **Ứng dụng Web trực tuyến (Streamlit):** <https://houserentpredictionweb.streamlit.app/> (triển khai tại [streamlit_app.py](./streamlit_app.py))
+- **Ứng dụng Web trực tuyến (Streamlit):** <https://houserentpredictionweb.streamlit.app/> 
 
 Quy trình chính được triển khai trong [House_Rent_Prediction_ML.ipynb](./House_Rent_Prediction_ML.ipynb), gồm:
 
