@@ -232,19 +232,16 @@ pip install pandas numpy matplotlib seaborn scikit-learn ydata-profiling jupyter
 
 ## Hạn Chế Hiện Tại
 
-- Dataset chỉ gồm sáu thành phố lớn của Ấn Độ.
-- Chưa có bước lưu mô hình.
-- Chưa có giao diện suy luận hoặc triển khai.
-- Nếu có thêm thông tin về vị trí chi tiết, tuổi tòa nhà và tiện ích xung quanh, mô hình có thể tốt hơn.
-- Kết quả phụ thuộc vào việc chạy lại notebook và chưa được xuất thành báo cáo tĩnh riêng.
+- Dataset chỉ gồm sáu thành phố lớn của Ấn Độ và là dữ liệu tĩnh tại một thời điểm.
+- Nếu có thêm thông tin về vị trí chi tiết, tuổi tòa nhà và tiện ích xung quanh, mô hình có thể dự đoán tốt hơn trong thực tế.
+- Kết quả phân tích (EDA) trên notebook chưa được xuất thành báo cáo tĩnh riêng (tuy nhiên phần huấn luyện và suy luận đã được tách riêng qua `train.py` và `streamlit_app.py`).
 
 ## Hướng Cải Thiện
 
 - Thử `ExtraTreesRegressor`, `HistGradientBoostingRegressor`, XGBoost, LightGBM hoặc CatBoost.
-- Lưu mô hình bằng `joblib`.
-- Xây dựng ứng dụng suy luận nhỏ bằng Streamlit.
-- Bổ sung công cụ giải thích mô hình như SHAP hoặc permutation importance.
+- Bổ sung công cụ giải thích mô hình như SHAP hoặc permutation importance (và tích hợp trực quan lên giao diện Streamlit).
 - Cải thiện xử lý outlier bằng robust scaling, winsorization hoặc mô hình riêng cho từng phân khúc giá.
+- Bổ sung kiểm thử tự động (unit/integration tests) và CI/CD cho quy trình huấn luyện cũng như ứng dụng Streamlit.
 
 ## Tác Giả
 

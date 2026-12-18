@@ -232,17 +232,14 @@ pip install pandas numpy matplotlib seaborn scikit-learn ydata-profiling jupyter
 
 ## Current Limitations
 
-- The dataset covers only six major Indian cities.
-- No model persistence is implemented.
-- No deployment or prediction interface is included.
-- Additional location, building age, and amenity features could improve real-world performance.
-- Results depend on rerunning the notebook and are not exported to a fixed report file.
+- The dataset covers only six major Indian cities and reflects a static historical snapshot.
+- Additional features such as micro-location details, building age, and surrounding amenities could improve real-world performance.
+- Notebook EDA results are not exported to a standalone static report (though model training and inference are now separated into `train.py` and `streamlit_app.py`).
 
 ## Possible Improvements
 
 - Try `ExtraTreesRegressor`, `HistGradientBoostingRegressor`, XGBoost, LightGBM, or CatBoost.
-- Add model saving with `joblib`.
-- Build a small inference app with Streamlit.
-- Add model interpretation tools such as SHAP or permutation importance.
+- Add model interpretation tools such as SHAP or permutation importance (and surface them in the Streamlit app).
 - Improve outlier handling with robust scaling, winsorization, or segment-specific models.
+- Add automated tests (unit and integration tests) and CI/CD for model training and the Streamlit app.
 
